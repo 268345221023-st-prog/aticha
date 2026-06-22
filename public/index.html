@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StyleHub — ใบงานที่ 7</title>
+<link rel="stylesheet" href="output.css" />
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-violet-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-violet-600 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <span class="brand text-xl font-bold text-violet-700 tracking-tight">StyleHub</span>
+      </div>
+      <div class="hidden md:flex items-center gap-1">
+        <button onclick="showPage('home')" class="nav-link active px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-violet-700 hover:bg-violet-50 transition" id="nav-home">หน้าแรก</button>
+        <button onclick="showPage('products')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-violet-700 hover:bg-violet-50 transition" id="nav-products">สินค้า</button>
+        <button onclick="showPage('about')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-violet-700 hover:bg-violet-50 transition" id="nav-about">เกี่ยวกับเรา</button>
+        <button onclick="showPage('contact')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-violet-700 hover:bg-violet-50 transition" id="nav-contact">ติดต่อ</button>
+        <button onclick="openModal('cart')" class="ml-3 bg-violet-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-violet-700 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          ตะกร้า
+          <span class="bg-white text-violet-700 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center" id="cart-count">3</span>
+        </button>
+      </div>
+      <button onclick="toggleMobile()" class="md:hidden p-2 rounded-lg hover:bg-violet-50 transition">
+        <svg class="w-6 h-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div class="menu-mobile md:hidden" id="mobile-menu">
+      <div class="py-3 space-y-1 border-t border-gray-100">
+        <button onclick="showPage('home');toggleMobile()" class="block w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-violet-50 hover:text-violet-700 rounded-lg transition">🏠 หน้าแรก</button>
+        <button onclick="showPage('products');toggleMobile()" class="block w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-violet-50 hover:text-violet-700 rounded-lg transition">🛍️ สินค้า</button>
+        <button onclick="showPage('about');toggleMobile()" class="block w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-violet-50 hover:text-violet-700 rounded-lg transition">📖 เกี่ยวกับเรา</button>
+        <button onclick="showPage('contact');toggleMobile()" class="block w-full text-left px-4 py-3 text-sm font-medium text-gray-700 hover:bg-violet-50 hover:text-violet-700 rounded-lg transition">📞 ติดต่อ</button>
+        <button onclick="openModal('cart');toggleMobile()" class="block w-full text-left px-4 py-3 text-sm font-medium bg-violet-600 text-white rounded-lg">🛒 ดูตะกร้าสินค้า</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================= PAGE 1: HOME ============================= -->
+<div id="page-home" class="page active">
+  <section class="bg-gradient-to-br from-violet-700 via-violet-600 to-indigo-600 text-white py-20 md:py-28 px-4">
+    <div class="max-w-4xl mx-auto text-center fade-in">
+      <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">✨ ใหม่ล่าสุด ซีซั่น 2025</span>
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">สร้างสไตล์ที่ <br/><span class="text-yellow-300">ใช่สำหรับคุณ</span></h1>
+      <p class="text-violet-100 text-lg md:text-xl mb-8 max-w-2xl mx-auto">StyleHub คือร้านแฟชั่นออนไลน์ที่รวบรวมเสื้อผ้าและอุปกรณ์แต่งกายคุณภาพสูง สไตล์ทันสมัย ราคาดีทุกวัน</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="showPage('products')" class="bg-white text-violet-700 font-semibold px-8 py-3 rounded-xl hover:bg-violet-50 transition">ดูสินค้าทั้งหมด →</button>
+        <button onclick="openModal('promo')" class="border border-white/50 text-white font-semibold px-8 py-3 rounded-xl hover:bg-white/10 transition">รับส่วนลดพิเศษ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">ทำไมต้อง StyleHub?</h2>
+      <p class="text-center text-gray-500 mb-10">บริการครบ คุณภาพดี ส่งไวทั่วประเทศ</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto mb-4"><span class="text-2xl">🚀</span></div>
+          <h3 class="font-semibold text-gray-800 mb-2">จัดส่งรวดเร็ว</h3>
+          <p class="text-sm text-gray-500">ส่งภายใน 1-3 วันทำการ ทั่วประเทศไทย</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto mb-4"><span class="text-2xl">💎</span></div>
+          <h3 class="font-semibold text-gray-800 mb-2">คุณภาพพรีเมียม</h3>
+          <p class="text-sm text-gray-500">คัดสรรวัสดุชั้นดี ทนทาน สวมใส่สบาย</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto mb-4"><span class="text-2xl">🔄</span></div>
+          <h3 class="font-semibold text-gray-800 mb-2">คืนสินค้าฟรี</h3>
+          <p class="text-sm text-gray-500">ไม่พอใจ คืนได้ภายใน 30 วัน ไม่มีข้อแม้</p>
+        </div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+          <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center mx-auto mb-4"><span class="text-2xl">🔒</span></div>
+          <h3 class="font-semibold text-gray-800 mb-2">ชำระเงินปลอดภัย</h3>
+          <p class="text-sm text-gray-500">รองรับบัตรเครดิต พร้อมเพย์ และ QR Code</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-violet-50 py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-10 gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800">สินค้าแนะนำ</h2>
+          <p class="text-gray-500 mt-1">คัดสรรมาเพื่อคุณโดยเฉพาะ</p>
+        </div>
+        <button onclick="showPage('products')" class="text-violet-600 font-semibold hover:text-violet-800 transition text-sm">ดูทั้งหมด →</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100">
+          <div class="h-48 bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center text-6xl">👗</div>
+          <div class="p-5">
+            <span class="text-xs font-semibold text-violet-600 bg-violet-100 px-2 py-1 rounded-full">ขายดี</span>
+            <h3 class="font-semibold text-gray-800 mt-3 mb-1">เดรสฟลอรัล Bloom</h3>
+            <p class="text-sm text-gray-500 mb-3">ผ้าชีฟอง บางเบา ลายดอกไม้พาสเทล</p>
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-violet-700">฿890</span>
+              <button onclick="openModal('product')" class="bg-violet-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-violet-700 transition">เพิ่มลงตะกร้า</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100">
+          <div class="h-48 bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center text-6xl">👕</div>
+          <div class="p-5">
+            <span class="text-xs font-semibold text-blue-600 bg-blue-100 px-2 py-1 rounded-full">ใหม่</span>
+            <h3 class="font-semibold text-gray-800 mt-3 mb-1">เสื้อ Casual Oversize</h3>
+            <p class="text-sm text-gray-500 mb-3">ผ้าคอตตอน 100% ทรงโอเวอร์ไซส์ใส่สบาย</p>
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold text-violet-700">฿490</span>
+              <button onclick="openModal('product')" class="bg-violet-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-violet-700 transition">เพิ่มลงตะกร้า</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 sm:col-span-2 lg:col-span-1">
+          <div class="h-48 bg-gradient-to-br from-amber-100 to-yellow-200 flex items-center justify-center text-6xl">👟</div>
+          <div class="p-5">
+            <span class="text-xs font-semibold text-amber-600 bg-amber-100 px-2 py-1 rounded-full">ลด 20%</span>
+            <h3 class="font-semibold text-gray-800 mt-3 mb-1">รองเท้า Sneaker Urban</h3>
+            <p class="text-sm text-gray-500 mb-3">วัสดุ PU leather น้ำหนักเบา ทนทาน</p>
+            <div class="flex items-center justify-between">
+              <div><span class="text-lg font-bold text-violet-700">฿1,190</span><span class="text-sm text-gray-400 line-through ml-2">฿1,490</span></div>
+              <button onclick="openModal('product')" class="bg-violet-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-violet-700 transition">เพิ่มลงตะกร้า</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-violet-700 text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div><div class="text-3xl font-bold">50K+</div><div class="text-violet-200 text-sm mt-1">ลูกค้าทั่วประเทศ</div></div>
+      <div><div class="text-3xl font-bold">1,200+</div><div class="text-violet-200 text-sm mt-1">สินค้าในร้าน</div></div>
+      <div><div class="text-3xl font-bold">4.9★</div><div class="text-violet-200 text-sm mt-1">คะแนนรีวิว</div></div>
+      <div><div class="text-3xl font-bold">3 ปี</div><div class="text-violet-200 text-sm mt-1">ประสบการณ์</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================= PAGE 2: PRODUCTS ============================= -->
+<div id="page-products" class="page hidden">
+  <div class="max-w-7xl mx-auto px-4 py-10">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">สินค้าทั้งหมด</h1>
+      <p class="text-gray-500 mt-1">เลือกช้อปสินค้าคุณภาพกว่า 1,200 รายการ</p>
+    </div>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <button class="bg-violet-600 text-white text-sm font-medium px-4 py-2 rounded-lg">ทั้งหมด</button>
+      <button class="bg-white text-gray-600 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-violet-400 hover:text-violet-600 transition">เสื้อผ้า</button>
+      <button class="bg-white text-gray-600 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-violet-400 hover:text-violet-600 transition">รองเท้า</button>
+      <button class="bg-white text-gray-600 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-violet-400 hover:text-violet-600 transition">กระเป๋า</button>
+      <button class="bg-white text-gray-600 text-sm font-medium px-4 py-2 rounded-lg border border-gray-200 hover:border-violet-400 hover:text-violet-600 transition">อุปกรณ์เสริม</button>
+      <div class="ml-auto">
+        <select class="bg-white text-gray-600 text-sm px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-violet-400">
+          <option>เรียงจาก: ยอดนิยม</option>
+          <option>ราคาต่ำ-สูง</option>
+          <option>ราคาสูง-ต่ำ</option>
+          <option>ใหม่ล่าสุด</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="relative"><div class="h-52 bg-gradient-to-br from-pink-100 to-rose-200 flex items-center justify-center text-6xl">👗</div><span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-lg">HOT</span></div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">เดรสฟลอรัล Bloom</h3><p class="text-xs text-gray-500 mb-2">ผ้าชีฟอง บางเบา สวยงาม</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐⭐ <span class="text-xs text-gray-400">(128)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿890</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="relative"><div class="h-52 bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center text-6xl">👕</div><span class="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-lg">ใหม่</span></div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">เสื้อ Casual Oversize</h3><p class="text-xs text-gray-500 mb-2">คอตตอน 100% ทรงโอเวอร์ไซส์</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐⭐ <span class="text-xs text-gray-400">(89)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿490</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="relative"><div class="h-52 bg-gradient-to-br from-amber-100 to-yellow-200 flex items-center justify-center text-6xl">👟</div><span class="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-lg">-20%</span></div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">Sneaker Urban</h3><p class="text-xs text-gray-500 mb-2">PU leather น้ำหนักเบา</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐ <span class="text-xs text-gray-400">(64)</span></div><div class="flex items-center justify-between"><div><span class="font-bold text-violet-700">฿1,190</span><br/><span class="text-xs text-gray-400 line-through">฿1,490</span></div><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="h-52 bg-gradient-to-br from-purple-100 to-violet-200 flex items-center justify-center text-6xl">👜</div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">กระเป๋า Mini Tote</h3><p class="text-xs text-gray-500 mb-2">Canvas กันน้ำ หลายช่อง</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐⭐ <span class="text-xs text-gray-400">(203)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿650</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="h-52 bg-gradient-to-br from-teal-100 to-emerald-200 flex items-center justify-center text-6xl">🧣</div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">ผ้าพันคอ Boho Chic</h3><p class="text-xs text-gray-500 mb-2">วิสคอส นุ่มลื่น ลายโบฮีเมียน</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐ <span class="text-xs text-gray-400">(47)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿320</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="h-52 bg-gradient-to-br from-rose-100 to-pink-200 flex items-center justify-center text-6xl">🕶️</div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">แว่นตา Retro Round</h3><p class="text-xs text-gray-500 mb-2">เลนส์ UV400 กรอบโลหะ</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐⭐ <span class="text-xs text-gray-400">(156)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿780</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="h-52 bg-gradient-to-br from-gray-100 to-slate-200 flex items-center justify-center text-6xl">🧥</div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">เสื้อแจ็คเก็ต Minimal</h3><p class="text-xs text-gray-500 mb-2">โพลีเอสเตอร์ กันลม เบาสบาย</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐ <span class="text-xs text-gray-400">(82)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿1,590</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl overflow-hidden border border-gray-100 fade-in">
+        <div class="relative"><div class="h-52 bg-gradient-to-br from-indigo-100 to-blue-200 flex items-center justify-center text-6xl">👒</div><span class="absolute top-3 left-3 bg-violet-600 text-white text-xs font-bold px-2 py-1 rounded-lg">LIMITED</span></div>
+        <div class="p-4"><h3 class="font-semibold text-gray-800 mb-1">หมวก Bucket Summer</h3><p class="text-xs text-gray-500 mb-2">cotton กันแดด UPF 40+</p><div class="flex gap-1 mb-3">⭐⭐⭐⭐⭐ <span class="text-xs text-gray-400">(91)</span></div><div class="flex items-center justify-between"><span class="font-bold text-violet-700">฿390</span><button onclick="openModal('product')" class="bg-violet-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-violet-700 transition">+ ตะกร้า</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE 3: ABOUT ============================= -->
+<div id="page-about" class="page hidden">
+  <div class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white py-16 px-4 text-center">
+    <h1 class="text-4xl font-bold mb-3">เกี่ยวกับ StyleHub</h1>
+    <p class="text-violet-200 max-w-xl mx-auto">แบรนด์แฟชั่นที่เชื่อว่าทุกคนมีสไตล์ที่ดีในตัวเอง</p>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">เรื่องราวของเรา</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">StyleHub ก่อตั้งขึ้นในปี 2022 ด้วยความเชื่อว่าแฟชั่นที่ดีไม่ควรแพงเกินเอื้อม เราเริ่มต้นจากร้านเล็กๆ ในกรุงเทพฯ และเติบโตมาเป็นแบรนด์ออนไลน์ที่ลูกค้าไว้วางใจทั่วประเทศ</p>
+        <p class="text-gray-600 leading-relaxed">ทีมนักออกแบบของเราทำงานร่วมกับช่างฝีมือท้องถิ่น เพื่อสร้างเสื้อผ้าที่มีคุณภาพ สวยงาม และเป็นมิตรกับสิ่งแวดล้อม</p>
+      </div>
+      <div class="bg-gradient-to-br from-violet-100 to-indigo-100 rounded-3xl h-64 flex items-center justify-center text-8xl">🏬</div>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">ทีมงานของเรา</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+        <div class="w-20 h-20 bg-gradient-to-br from-violet-400 to-purple-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">👩‍💼</div>
+        <h3 class="font-bold text-gray-800 text-lg">สุภาภรณ์ ใจดี</h3>
+        <p class="text-violet-600 text-sm font-medium mb-2">CEO & Co-founder</p>
+        <p class="text-gray-500 text-sm">ผู้เชี่ยวชาญด้านแฟชั่นกว่า 10 ปี มีความหลงใหลในการออกแบบเสื้อผ้าที่สวมใส่ได้จริง</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center">
+        <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-indigo-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">👨‍🎨</div>
+        <h3 class="font-bold text-gray-800 text-lg">ธีรภัทร สุขสันต์</h3>
+        <p class="text-violet-600 text-sm font-medium mb-2">Creative Director</p>
+        <p class="text-gray-500 text-sm">นักออกแบบที่หลงใหลในงานศิลปะและแฟชั่น ผสมผสานความงามเข้ากับความทันสมัย</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 text-center sm:col-span-2 lg:col-span-1">
+        <div class="w-20 h-20 bg-gradient-to-br from-emerald-400 to-teal-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">👩‍💻</div>
+        <h3 class="font-bold text-gray-800 text-lg">พิมพ์ชนก ดีงาม</h3>
+        <p class="text-violet-600 text-sm font-medium mb-2">Head of Marketing</p>
+        <p class="text-gray-500 text-sm">ผู้เชี่ยวชาญด้านดิจิทัลมาร์เก็ตติ้ง สร้างแบรนด์ให้เป็นที่รู้จักทั่วประเทศ</p>
+      </div>
+    </div>
+    <div class="bg-violet-700 rounded-3xl p-10 text-white">
+      <h2 class="text-2xl font-bold text-center mb-8">ค่านิยมของ StyleHub</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div><div class="text-4xl mb-3">🌱</div><h3 class="font-bold text-lg mb-2">ยั่งยืน</h3><p class="text-violet-200 text-sm">เลือกใช้วัสดุที่เป็นมิตรกับสิ่งแวดล้อม ลดของเสียในกระบวนการผลิต</p></div>
+        <div><div class="text-4xl mb-3">🤝</div><h3 class="font-bold text-lg mb-2">ซื่อสัตย์</h3><p class="text-violet-200 text-sm">โปร่งใสในทุกขั้นตอน ตั้งแต่การผลิตจนถึงมือลูกค้า</p></div>
+        <div><div class="text-4xl mb-3">✨</div><h3 class="font-bold text-lg mb-2">สร้างสรรค์</h3><p class="text-violet-200 text-sm">ออกแบบด้วยความหลงใหล พัฒนาไม่หยุด เพื่อสไตล์ที่ดีที่สุดของคุณ</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= PAGE 4: CONTACT ============================= -->
+<div id="page-contact" class="page hidden">
+  <div class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white py-16 px-4 text-center">
+    <h1 class="text-4xl font-bold mb-3">ติดต่อเรา</h1>
+    <p class="text-violet-200">เรายินดีให้บริการทุกวัน 9:00 – 20:00 น.</p>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+        <h2 class="text-xl font-bold text-gray-800 mb-6">ส่งข้อความหาเรา</h2>
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-sm font-medium text-gray-700 mb-1">ชื่อ</label><input type="text" placeholder="ชื่อของคุณ" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 transition" /></div>
+            <div><label class="block text-sm font-medium text-gray-700 mb-1">นามสกุล</label><input type="text" placeholder="นามสกุลของคุณ" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 transition" /></div>
+          </div>
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">อีเมล</label><input type="email" placeholder="email@example.com" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 transition" /></div>
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">เรื่อง</label><select class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 transition bg-white"><option>สอบถามสินค้า</option><option>ปัญหาการสั่งซื้อ</option><option>การคืนสินค้า</option><option>อื่นๆ</option></select></div>
+          <div><label class="block text-sm font-medium text-gray-700 mb-1">ข้อความ</label><textarea rows="5" placeholder="พิมพ์ข้อความของคุณที่นี่..." class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-violet-400 transition resize-none"></textarea></div>
+          <button onclick="openModal('success')" class="w-full bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 transition">ส่งข้อความ →</button>
+        </div>
+      </div>
+      <div class="space-y-6">
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 flex items-start gap-4"><div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-xl flex-shrink-0">📍</div><div><h3 class="font-semibold text-gray-800 mb-1">ที่อยู่สำนักงาน</h3><p class="text-gray-500 text-sm">123 ถนนสุขุมวิท แขวงคลองเตย<br/>เขตคลองเตย กรุงเทพมหานคร 10110</p></div></div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 flex items-start gap-4"><div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-xl flex-shrink-0">📞</div><div><h3 class="font-semibold text-gray-800 mb-1">โทรศัพท์</h3><p class="text-gray-500 text-sm">02-xxx-xxxx (Call Center)<br/>064-xxx-xxxx (Line OA)</p></div></div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 flex items-start gap-4"><div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-xl flex-shrink-0">📧</div><div><h3 class="font-semibold text-gray-800 mb-1">อีเมล</h3><p class="text-gray-500 text-sm">support@stylehub.co.th<br/>sale@stylehub.co.th</p></div></div>
+        <div class="card-hover bg-white rounded-2xl p-6 border border-gray-100 flex items-start gap-4"><div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🕐</div><div><h3 class="font-semibold text-gray-800 mb-1">เวลาทำการ</h3><p class="text-gray-500 text-sm">จันทร์ – ศุกร์: 9:00 – 20:00 น.<br/>เสาร์ – อาทิตย์: 10:00 – 18:00 น.</p></div></div>
+        <div class="bg-gradient-to-br from-violet-50 to-indigo-50 rounded-2xl p-6 border border-violet-100">
+          <h3 class="font-semibold text-gray-800 mb-4">ติดตามเราบน Social Media</h3>
+          <div class="flex gap-3 flex-wrap">
+            <button class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">Facebook</button>
+            <button class="bg-gradient-to-r from-pink-500 to-orange-400 text-white text-sm font-medium px-4 py-2 rounded-lg">Instagram</button>
+            <button class="bg-black text-white text-sm font-medium px-4 py-2 rounded-lg">TikTok</button>
+            <button class="bg-green-500 text-white text-sm font-medium px-4 py-2 rounded-lg">LINE OA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-12 px-4 mt-8">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+    <div>
+      <div class="flex items-center gap-2 mb-4"><div class="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center"><span class="text-white text-sm font-bold">S</span></div><span class="brand text-lg font-bold">StyleHub</span></div>
+      <p class="text-gray-400 text-sm leading-relaxed">แบรนด์แฟชั่นออนไลน์คุณภาพ สไตล์ทันสมัย ราคาที่คุณสมควรได้รับ</p>
+    </div>
+    <div><h4 class="font-semibold mb-3">เมนูหลัก</h4><ul class="space-y-2 text-sm text-gray-400"><li><button onclick="showPage('home')" class="hover:text-white transition">หน้าแรก</button></li><li><button onclick="showPage('products')" class="hover:text-white transition">สินค้า</button></li><li><button onclick="showPage('about')" class="hover:text-white transition">เกี่ยวกับเรา</button></li><li><button onclick="showPage('contact')" class="hover:text-white transition">ติดต่อ</button></li></ul></div>
+    <div><h4 class="font-semibold mb-3">นโยบาย</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="#" class="hover:text-white transition">นโยบายความเป็นส่วนตัว</a></li><li><a href="#" class="hover:text-white transition">การคืนสินค้า</a></li><li><a href="#" class="hover:text-white transition">เงื่อนไขการใช้งาน</a></li></ul></div>
+    <div><h4 class="font-semibold mb-3">รับข่าวสาร</h4><p class="text-sm text-gray-400 mb-3">สมัครรับโปรโมชั่นพิเศษก่อนใคร</p><div class="flex gap-2"><input type="email" placeholder="อีเมลของคุณ" class="flex-1 bg-gray-800 text-white text-sm px-3 py-2 rounded-lg border border-gray-700 focus:outline-none focus:border-violet-500" /><button class="bg-violet-600 text-white text-sm px-3 py-2 rounded-lg hover:bg-violet-700 transition">สมัคร</button></div></div>
+  </div>
+  <div class="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">© 2025 StyleHub. สงวนลิขสิทธิ์ทุกประการ | สร้างด้วย Tailwind CSS v4</div>
+</footer>
+
+<!-- MODALS -->
+<div id="modal-product" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg" onclick="closeModal(event,'product')">
+  <div class="bg-white rounded-3xl max-w-lg w-full p-8 pop-in" onclick="event.stopPropagation()">
+    <div class="flex items-start justify-between mb-6"><div><h2 class="text-xl font-bold text-gray-800">เดรสฟลอรัล Bloom</h2><p class="text-violet-600 font-bold text-2xl mt-1">฿890</p></div><button onclick="closeModalById('product')" class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition text-gray-500">✕</button></div>
+    <div class="h-48 bg-gradient-to-br from-pink-100 to-rose-200 rounded-2xl flex items-center justify-center text-7xl mb-6">👗</div>
+    <p class="text-gray-600 text-sm leading-relaxed mb-5">ผ้าชีฟองบางเบา ลายดอกไม้พาสเทลสวยงาม เหมาะสำหรับทุกโอกาส ทั้งออกงาน ท่องเที่ยว หรือใส่ทำงาน</p>
+    <div class="mb-5"><p class="text-sm font-medium text-gray-700 mb-2">เลือกไซส์</p><div class="flex gap-2 flex-wrap"><button class="px-4 py-2 border-2 border-violet-600 text-violet-600 rounded-lg text-sm font-medium">S</button><button class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-sm font-medium hover:border-violet-400">M</button><button class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-sm font-medium hover:border-violet-400">L</button><button class="px-4 py-2 border border-gray-200 text-gray-600 rounded-lg text-sm font-medium hover:border-violet-400">XL</button></div></div>
+    <div class="flex gap-3"><button onclick="closeModalById('product')" class="flex-1 border border-violet-600 text-violet-600 font-semibold py-3 rounded-xl hover:bg-violet-50 transition">บันทึกรายการ</button><button onclick="addToCart();closeModalById('product')" class="flex-1 bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 transition">🛒 เพิ่มลงตะกร้า</button></div>
+  </div>
+</div>
+
+<div id="modal-cart" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg" onclick="closeModal(event,'cart')">
+  <div class="bg-white rounded-3xl max-w-md w-full p-8 pop-in" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-6"><h2 class="text-xl font-bold text-gray-800">🛒 ตะกร้าสินค้า</h2><button onclick="closeModalById('cart')" class="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition text-gray-500">✕</button></div>
+    <div class="space-y-4 mb-6">
+      <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl"><div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center text-2xl">👗</div><div class="flex-1"><p class="font-medium text-gray-800 text-sm">เดรสฟลอรัล Bloom</p><p class="text-gray-500 text-xs">ไซส์ S</p></div><div class="text-right"><p class="font-bold text-violet-700 text-sm">฿890</p><p class="text-gray-400 text-xs">x1</p></div></div>
+      <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl"><div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-2xl">👕</div><div class="flex-1"><p class="font-medium text-gray-800 text-sm">เสื้อ Casual Oversize</p><p class="text-gray-500 text-xs">ไซส์ M</p></div><div class="text-right"><p class="font-bold text-violet-700 text-sm">฿980</p><p class="text-gray-400 text-xs">x2</p></div></div>
+      <div class="flex items-center gap-4 p-3 bg-gray-50 rounded-xl"><div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center text-2xl">👟</div><div class="flex-1"><p class="font-medium text-gray-800 text-sm">Sneaker Urban</p><p class="text-gray-500 text-xs">ไซส์ 40</p></div><div class="text-right"><p class="font-bold text-violet-700 text-sm">฿1,190</p><p class="text-gray-400 text-xs">x1</p></div></div>
+    </div>
+    <div class="border-t border-gray-100 pt-4 mb-6 space-y-2"><div class="flex justify-between text-sm text-gray-600"><span>รวม</span><span>฿3,060</span></div><div class="flex justify-between text-sm text-green-600"><span>ส่วนลด</span><span>-฿300</span></div><div class="flex justify-between font-bold text-gray-800"><span>ยอดรวมสุทธิ</span><span class="text-violet-700">฿2,760</span></div></div>
+    <button onclick="openModal('success');closeModalById('cart')" class="w-full bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 transition">ดำเนินการสั่งซื้อ →</button>
+  </div>
+</div>
+
+<div id="modal-promo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg" onclick="closeModal(event,'promo')">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center pop-in" onclick="event.stopPropagation()">
+    <div class="w-20 h-20 bg-violet-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-4">🎁</div>
+    <h2 class="text-xl font-bold text-gray-800 mb-2">รับส่วนลดพิเศษ 15%</h2>
+    <p class="text-gray-500 text-sm mb-5">กรอกอีเมลเพื่อรับโค้ดส่วนลดสำหรับการสั่งซื้อครั้งแรก</p>
+    <input type="email" placeholder="email@example.com" class="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm text-center mb-3 focus:outline-none focus:border-violet-400 transition" />
+    <button onclick="closeModalById('promo');openModal('success')" class="w-full bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 transition mb-3">รับโค้ดส่วนลด</button>
+    <button onclick="closeModalById('promo')" class="text-gray-400 text-sm hover:text-gray-600 transition">ข้ามไปก่อน</button>
+  </div>
+</div>
+
+<div id="modal-success" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-bg" onclick="closeModal(event,'success')">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center pop-in" onclick="event.stopPropagation()">
+    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-4">✅</div>
+    <h2 class="text-xl font-bold text-gray-800 mb-2">สำเร็จแล้ว!</h2>
+    <p class="text-gray-500 text-sm mb-6">ดำเนินการเรียบร้อย เราจะแจ้งความคืบหน้าทางอีเมลของคุณ</p>
+    <button onclick="closeModalById('success')" class="w-full bg-violet-600 text-white font-semibold py-3 rounded-xl hover:bg-violet-700 transition">เยี่ยม! กลับหน้าหลัก</button>
+  </div>
+</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); p.classList.add('hidden'); });
+    const el = document.getElementById('page-' + page);
+    el.classList.remove('hidden'); el.classList.add('active');
+    ['home','products','about','contact'].forEach(id => {
+      const nav = document.getElementById('nav-' + id);
+      if (nav) { nav.classList.toggle('active', id === page); }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleMobile() { document.getElementById('mobile-menu').classList.toggle('open'); }
+  function openModal(id) { const m = document.getElementById('modal-' + id); m.classList.remove('hidden'); m.classList.add('flex'); }
+  function closeModalById(id) { const m = document.getElementById('modal-' + id); m.classList.add('hidden'); m.classList.remove('flex'); }
+  function closeModal(e, id) { if (e.target === document.getElementById('modal-' + id)) closeModalById(id); }
+  let count = 3;
+  function addToCart() { count++; document.getElementById('cart-count').textContent = count; }
+</script>
+</body>
+</html>

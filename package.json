@@ -1,0 +1,20 @@
+{
+  "name": "stylehub",
+  "version": "1.0.0",
+  "description": "StyleHub - Fashion Shop Website (ใบงานที่ 7)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./public/output.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./public/output.css --watch",
+    "start": "serve -s public -l ${PORT:-3000}"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "tailwindcss": "^4.3.0"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}

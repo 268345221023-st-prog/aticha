@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Sarabun', sans-serif;
+  --font-display: 'Prompt', sans-serif;
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+}
+
+@layer base {
+  * { scroll-behavior: smooth; }
+  body { font-family: 'Sarabun', sans-serif; }
+  h1, h2, .brand { font-family: 'Prompt', sans-serif; }
+}
+
+@layer components {
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgb(124 58 237 / 0.12);
+  }
+  .nav-link.active {
+    color: var(--color-primary-600);
+    border-bottom: 2px solid var(--color-primary-600);
+  }
+  .menu-mobile {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .menu-mobile.open {
+    max-height: 400px;
+  }
+  .modal-bg {
+    background: rgb(0 0 0 / 0.5);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .fade-in  { animation: fadeIn  0.4s ease both; }
+  .pop-in   { animation: popIn   0.25s ease both; }
+}
